@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using Kitap_Kulubu_final_proje.Data;
 using Kitap_Kulubu_final_proje.Forms;
 using Kitap_Kulubu_final_proje.Models;
 
@@ -9,6 +10,7 @@ namespace Kitap_Kulubu_final_proje
 {
     public partial class Form1 : Form
     {
+        private readonly VeriTabani _db = new VeriTabani();
         private List<Eser> _eserler;
 
         public Form1()
@@ -28,29 +30,30 @@ namespace Kitap_Kulubu_final_proje
             }
         }
 
-        private void EserleriHazirla()
+        private void EserleriHazirla(string arama = "")
         {
-            _eserler = new List<Eser>
+            try
             {
-                new Roman("Suç ve Ceza", 160, 12),
-                new Hikaye("Semaver", 120, 8),
-                new SiirKitabi("Kaldırımlar", 160, 25)
-            };
+                _eserler = _db.EserleriGetir(arama);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Veritabanına bağlanırken hata oluştu:\n" + ex.Message, "Veritabanı Hatası");
+                _eserler = new List<Eser>();
+            }
         }
 
         private void TabloyuDoldur(string filtre)
         {
-            string aranan = (filtre ?? "").Trim().ToLowerInvariant();
+            EserleriHazirla(filtre ?? "");
 
             var satirlar = _eserler
-                .Where(x => string.IsNullOrEmpty(aranan)
-                    || x.Baslik.ToLowerInvariant().Contains(aranan)
-                    || x.TurGetir().ToLowerInvariant().Contains(aranan))
                 .Select(x =>
                 {
                     TimeSpan sure = x.OkumaSuresiHesapla();
                     return new
                     {
+                        Id = x.Id,
                         Baslik = x.Baslik,
                         Tur = x.TurGetir(),
                         Sayfa = x.SayfaSayisi,
