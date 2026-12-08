@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Kitap_Kulubu_final_proje.Data;
@@ -22,6 +23,43 @@ namespace Kitap_Kulubu_final_proje
             cmbTur.Items.Clear();
             cmbTur.Items.AddRange(new object[] { "Roman", "Hikaye", "Siir" });
             cmbTur.SelectedIndex = 0;
+
+            // Buton genişliklerini düzenle
+            btnKitapEkle.Width = 105;
+            btnKitapGuncelle.Width = 105;
+            btnKitapSil.Width = 105;
+
+            // Üye Yönetimi formunu açan buton
+            Button btnUyeYonetimi = new Button
+            {
+                Text = "Üye Yönetimi",
+                Location = new Point(540, 415),
+                Size = new Size(145, 32)
+            };
+            btnUyeYonetimi.Click += (s, e) =>
+            {
+                using (var uyeForm = new UyeForm())
+                {
+                    uyeForm.ShowDialog(this);
+                }
+            };
+            this.Controls.Add(btnUyeYonetimi);
+
+            // Okuma Kaydı & Lider Tablosu formunu açan buton
+            Button btnOkumaKaydi = new Button
+            {
+                Text = "Okuma & Lider Tablosu",
+                Location = new Point(540, 455),
+                Size = new Size(145, 32)
+            };
+            btnOkumaKaydi.Click += (s, e) =>
+            {
+                using (var okumaForm = new OkumaKaydiForm(_eserler))
+                {
+                    okumaForm.ShowDialog(this);
+                }
+            };
+            this.Controls.Add(btnOkumaKaydi);
 
             // Olayları (Event) bağla
             txtAra.TextChanged += (s, e) => TabloyuDoldur(txtAra.Text);

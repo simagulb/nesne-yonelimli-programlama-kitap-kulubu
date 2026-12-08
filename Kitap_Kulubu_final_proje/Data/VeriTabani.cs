@@ -163,5 +163,102 @@ namespace Kitap_Kulubu_final_proje.Data
                 }
             }
         }
+
+        // 8. Üye Güncelleme
+        public void UyeGuncelle(int uyeId, string ad, string eposta, DateTime katilimTarihi)
+        {
+            using (SqlConnection conn = BaglantiAl())
+            {
+                conn.Open();
+                string sorgu = "UPDATE Uyeler SET Ad = @ad, Eposta = @eposta, KatilimTarihi = @tarih WHERE UyeId = @id";
+                using (SqlCommand cmd = new SqlCommand(sorgu, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", uyeId);
+                    cmd.Parameters.AddWithValue("@ad", ad);
+                    cmd.Parameters.AddWithValue("@eposta", string.IsNullOrWhiteSpace(eposta) ? (object)DBNull.Value : eposta);
+                    cmd.Parameters.AddWithValue("@tarih", katilimTarihi);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // 9. Okuma Kayıtlarını Detaylı Getirme
+        public DataTable OkumaKayitlariniGetir()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = BaglantiAl())
+            {
+                string sorgu = @"
+                    SELECT 
+                        ok.KayitId,
+                        ok.UyeId,
+                        u.Ad AS UyeAdi,
+                        ok.EserId,
+                        e.Baslik AS KitapAdi,
+                        e.SayfaSayisi AS ToplamSayfa,
+                        ok.OkunanSayfa,
+                        ok.Tamamlandi,
+                        ok.KayitTarihi
+                    FROM OkumaKayitlari ok
+                    INNER JOIN Uyeler u ON ok.UyeId = u.UyeId
+                    INNER JOIN Eserler e ON ok.EserId = e.EserId
+                    ORDER BY ok.KayitId DESC";
+                using (SqlDataAdapter da = new SqlDataAdapter(sorgu, conn))
+                {
+                    da.Fill(dt);
+                }
+            }
+            return dt;
+        }
+
+        // 10. Yeni Okuma Kaydı Ekleme veya Mevcut İlerlemeyi Güncelleme
+        public void OkumaIlerlemesiKaydet(int uyeId, int eserId, int okunanSayfa, bool tamamlandi)
+        {
+            using (SqlConnection conn = BaglantiAl())
+            {
+                conn.Open();
+
+                string kontrolSorgu = "SELECT TOP 1 KayitId FROM OkumaKayitlari WHERE UyeId = @uyeId AND EserId = @eserId";
+                int mevcutKayitId = 0;
+
+                using (SqlCommand kontrolCmd = new SqlCommand(kontrolSorgu, conn))
+                {
+                    kontrolCmd.Parameters.AddWithValue("@uyeId", uyeId);
+                    kontrolCmd.Parameters.AddWithValue("@eserId", eserId);
+                    object sonuc = kontrolCmd.ExecuteScalar();
+                    if (sonuc != null && sonuc != DBNull.Value)
+                        mevcutKayitId = Convert.ToInt32(sonuc);
+                }
+
+                if (mevcutKayitId > 0)
+                {
+                    string guncelleSorgu = @"
+                        UPDATE OkumaKayitlari 
+                        SET OkunanSayfa = @sayfa, Tamamlandi = @tamam, KayitTarihi = GETDATE() 
+                        WHERE KayitId = @kayitId";
+                    using (SqlCommand cmd = new SqlCommand(guncelleSorgu, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@kayitId", mevcutKayitId);
+                        cmd.Parameters.AddWithValue("@sayfa", okunanSayfa);
+                        cmd.Parameters.AddWithValue("@tamam", tamamlandi);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                else
+                {
+                    string ekleSorgu = @"
+                        INSERT INTO OkumaKayitlari (UyeId, EserId, OkunanSayfa, Tamamlandi, KayitTarihi)
+                        VALUES (@uyeId, @eserId, @sayfa, @tamam, GETDATE())";
+                    using (SqlCommand cmd = new SqlCommand(ekleSorgu, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@uyeId", uyeId);
+                        cmd.Parameters.AddWithValue("@eserId", eserId);
+                        cmd.Parameters.AddWithValue("@sayfa", okunanSayfa);
+                        cmd.Parameters.AddWithValue("@tamam", tamamlandi);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+        }
     }
 }
