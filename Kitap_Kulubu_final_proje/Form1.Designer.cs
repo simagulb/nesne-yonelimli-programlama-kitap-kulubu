@@ -26,6 +26,13 @@
             this.lblBilgi = new System.Windows.Forms.Label();
             this.dgvEserler = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
+            this.txtBaslik = new System.Windows.Forms.TextBox();
+            this.cmbTur = new System.Windows.Forms.ComboBox();
+            this.txtSayfa = new System.Windows.Forms.TextBox();
+            this.txtEkBilgi = new System.Windows.Forms.TextBox();
+            this.btnKitapEkle = new System.Windows.Forms.Button();
+            this.btnKitapGuncelle = new System.Windows.Forms.Button();
+            this.btnKitapSil = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEserler)).BeginInit();
             this.SuspendLayout();
             // 
@@ -42,7 +49,7 @@
             // txtAra
             // 
             this.txtAra.Location = new System.Drawing.Point(147, 23);
-            this.txtAra.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtAra.Margin = new System.Windows.Forms.Padding(4);
             this.txtAra.Name = "txtAra";
             this.txtAra.Size = new System.Drawing.Size(292, 22);
             this.txtAra.TabIndex = 3;
@@ -50,7 +57,7 @@
             // btnListele
             // 
             this.btnListele.Location = new System.Drawing.Point(460, 21);
-            this.btnListele.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnListele.Margin = new System.Windows.Forms.Padding(4);
             this.btnListele.Name = "btnListele";
             this.btnListele.Size = new System.Drawing.Size(220, 31);
             this.btnListele.TabIndex = 2;
@@ -75,7 +82,7 @@
             this.dgvEserler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvEserler.ColumnHeadersHeight = 29;
             this.dgvEserler.Location = new System.Drawing.Point(27, 98);
-            this.dgvEserler.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvEserler.Margin = new System.Windows.Forms.Padding(4);
             this.dgvEserler.Name = "dgvEserler";
             this.dgvEserler.ReadOnly = true;
             this.dgvEserler.RowHeadersWidth = 51;
@@ -93,18 +100,81 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
+            // txtBaslik
+            // 
+            this.txtBaslik.Location = new System.Drawing.Point(30, 510);
+            this.txtBaslik.Name = "txtBaslik";
+            this.txtBaslik.Size = new System.Drawing.Size(100, 22);
+            this.txtBaslik.TabIndex = 6;
+            // 
+            // cmbTur
+            // 
+            this.cmbTur.FormattingEnabled = true;
+            this.cmbTur.Location = new System.Drawing.Point(147, 507);
+            this.cmbTur.Name = "cmbTur";
+            this.cmbTur.Size = new System.Drawing.Size(121, 24);
+            this.cmbTur.TabIndex = 7;
+            // 
+            // txtSayfa
+            // 
+            this.txtSayfa.Location = new System.Drawing.Point(30, 539);
+            this.txtSayfa.Name = "txtSayfa";
+            this.txtSayfa.Size = new System.Drawing.Size(100, 22);
+            this.txtSayfa.TabIndex = 8;
+            // 
+            // txtEkBilgi
+            // 
+            this.txtEkBilgi.Location = new System.Drawing.Point(30, 568);
+            this.txtEkBilgi.Name = "txtEkBilgi";
+            this.txtEkBilgi.Size = new System.Drawing.Size(100, 22);
+            this.txtEkBilgi.TabIndex = 9;
+            // 
+            // btnKitapEkle
+            // 
+            this.btnKitapEkle.Location = new System.Drawing.Point(322, 507);
+            this.btnKitapEkle.Name = "btnKitapEkle";
+            this.btnKitapEkle.Size = new System.Drawing.Size(117, 23);
+            this.btnKitapEkle.TabIndex = 10;
+            this.btnKitapEkle.Text = "Kitap Ekle";
+            this.btnKitapEkle.UseVisualStyleBackColor = true;
+            // 
+            // btnKitapGuncelle
+            // 
+            this.btnKitapGuncelle.Location = new System.Drawing.Point(322, 550);
+            this.btnKitapGuncelle.Name = "btnKitapGuncelle";
+            this.btnKitapGuncelle.Size = new System.Drawing.Size(117, 23);
+            this.btnKitapGuncelle.TabIndex = 11;
+            this.btnKitapGuncelle.Text = "Güncelle";
+            this.btnKitapGuncelle.UseVisualStyleBackColor = true;
+            // 
+            // btnKitapSil
+            // 
+            this.btnKitapSil.Location = new System.Drawing.Point(322, 593);
+            this.btnKitapSil.Name = "btnKitapSil";
+            this.btnKitapSil.Size = new System.Drawing.Size(117, 23);
+            this.btnKitapSil.TabIndex = 12;
+            this.btnKitapSil.Text = "Kitap Sil";
+            this.btnKitapSil.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1019, 511);
+            this.ClientSize = new System.Drawing.Size(1019, 718);
+            this.Controls.Add(this.btnKitapSil);
+            this.Controls.Add(this.btnKitapGuncelle);
+            this.Controls.Add(this.btnKitapEkle);
+            this.Controls.Add(this.txtEkBilgi);
+            this.Controls.Add(this.txtSayfa);
+            this.Controls.Add(this.cmbTur);
+            this.Controls.Add(this.txtBaslik);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dgvEserler);
             this.Controls.Add(this.lblBilgi);
             this.Controls.Add(this.btnListele);
             this.Controls.Add(this.txtAra);
             this.Controls.Add(this.lblAra);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Kitap Kulübü ve Okuma Takibi";
@@ -115,5 +185,12 @@
         }
 
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtBaslik;
+        private System.Windows.Forms.ComboBox cmbTur;
+        private System.Windows.Forms.TextBox txtSayfa;
+        private System.Windows.Forms.TextBox txtEkBilgi;
+        private System.Windows.Forms.Button btnKitapEkle;
+        private System.Windows.Forms.Button btnKitapGuncelle;
+        private System.Windows.Forms.Button btnKitapSil;
     }
 }
